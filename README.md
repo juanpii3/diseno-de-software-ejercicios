@@ -104,3 +104,61 @@ export class ConfiguracionApp {
 
 B. Factory Method (02-factory-method/ejercicio-03-notificaciones.ts)
 ​Delega la creación de cada canal de envío a sus fábricas concretas sin acoplar al cliente:
+export interface Notificacion {
+  enviar(destinatario: string, mensaje: string): void;
+}
+
+export abstract class CreadorNotificacion {
+  public abstract crearNotificacion(): Notificacion;
+
+  public notificarUsuario(destinatario: string, mensaje: string): void {
+    const canal = this.crearNotificacion();
+    canal.enviar(destinatario, mensaje);
+  }
+}
+C. Observer (03-observer/parte2-ejercicio-04-alerta-precio.ts)
+Propaga cambios de estado de forma desacoplada a múltiples canales suscriptos:
+export interface ObservadorPrecioDeseos {
+  onPrecioRebajado(aviso: NotificacionRebajaPrecio): void;
+}
+
+export class ProductoListaDeseos {
+  private readonly observadores: Set<ObservadorPrecioDeseos> = new Set();
+
+  public suscribir(observador: ObservadorPrecioDeseos): void {
+    this.observadores.add(observador);
+  }
+
+  public actualizarPrecio(nuevoPrecio: number): void {
+    for (const obs of this.observadores) {
+      obs.onPrecioRebajado(aviso);
+    }
+  }
+}
+4. Evidencia de Ejecución y Avances
+Cómo ejecutar los ejercicios localmente
+npm install -D typescript tsx
+npx tsx 03-observer/parte2-ejercicio-04-alerta-precio.ts
+Capturas de pantalla de ejecución y estructura
+Avance 1 — Estructura del repositorio y bloque Singleton (01-singleton/):
+![Evidencia Singleton](./docs/evidencia-singleton.png)
+Avance 2 — Implementación Factory Method (02-factory-method/):
+![Evidencia Factory Method](./docs/evidencia-factory.png)
+Avance 3 — Ejecución en consola y bloque Observer (03-observer/):
+![Evidencia Observer](./docs/evidencia-observer.png)
+5. Índice Completo de Ejercicios (60 archivos)
+
+01 - Singleton (01-singleton/)
+Parte 1: ejercicio-01-configuracion.ts, ejercicio-02-conexion-bd.ts, ejercicio-03-logger.ts, ejercicio-04-cache-memoria.ts, ejercicio-05-puerto-serial.ts, ejercicio-06-gestor-temas.ts, ejercicio-07-cola-impresion.ts, ejercicio-08-inyeccion-dependencias.ts, ejercicio-09-monitor-metricas.ts, ejercicio-10-auditoria-seguridad.ts
+
+Parte 2: parte2-ejercicio-01-biblioteca-config.ts, parte2-ejercicio-02-biblioteca-actividades.ts, parte2-ejercicio-03-biblioteca-catalogo.ts, parte2-ejercicio-04-biblioteca-prestamos.ts, parte2-ejercicio-05-sala-lectura-concurrente.ts, parte2-ejercicio-06-hospital-config.ts, parte2-ejercicio-07-hospital-turnos-atencion.ts, parte2-ejercicio-08-hospital-insumos.ts, parte2-ejercicio-09-hospital-impresion.ts, parte2-ejercicio-10-hospital-turnos.ts
+
+02 - Factory Method (02-factory-method/)
+Parte 1: ejercicio-01-documentos.ts, ejercicio-02-conexion-bd.ts, ejercicio-03-notificaciones.ts, ejercicio-04-reportes-financieros.ts, ejercicio-05-personajes-rpg.ts, ejercicio-06-metodos-pago.ts, ejercicio-07-ui-adaptativa.ts, ejercicio-08-compresores.ts, ejercicio-09-conectores-iot.ts, ejercicio-10-comprobantes-fiscales.ts
+
+Parte 2: parte2-ejercicio-01-perfiles-usuario.ts, parte2-ejercicio-02-repositorios-archivos.ts, parte2-ejercicio-03-alertas-canal.ts, parte2-ejercicio-04-facturas-comerciales.ts, parte2-ejercicio-05-enemigos-fps.ts, parte2-ejercicio-06-envios-logistico.ts, parte2-ejercicio-07-ui-minimalista.ts, parte2-ejercicio-08-importadores-datos.ts, parte2-ejercicio-09-sensores-iot.ts, parte2-ejercicio-10-titulos-propiedad.ts
+
+03 - Observer (03-observer/)
+Parte 1: ejercicio-01-temperatura.ts, ejercicio-02-reproductor-multimedia.ts, ejercicio-03-auditoria-empleados.ts, ejercicio-04-alertas-stock.ts, ejercicio-05-sensores-humo.ts, ejercicio-06-cotizaciones-bursatiles.ts, ejercicio-07-noticias-canales.ts, ejercicio-08-tareas-refactorizado.ts, ejercicio-09-bus-eventos-microservicios.ts, ejercicio-10-cumplimiento-riesgos.ts
+
+Parte 2: parte2-ejercicio-01-clic-boton.ts, parte2-ejercicio-02-estado-red.ts, parte2-ejercicio-03-marcador-arcade.ts, parte2-ejercicio-04-alerta-precio.ts, parte2-ejercicio-05-sensor-luz.ts, parte2-ejercicio-06-panel-divisas.ts, parte2-ejercicio-07-canales-streaming.ts, parte2-ejercicio-08-inventario-refactorizado.ts, parte2-ejercicio-09-bus-monitoreo-servidores.ts, parte2-ejercicio-10-auditoria-cuentas-riesgo.ts
